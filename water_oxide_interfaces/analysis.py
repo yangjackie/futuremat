@@ -385,19 +385,19 @@ if __name__ == "__main__":
 
     if args.plot_RDF:
         distribution, random_dist, distances = build_radial_distribution_of_water(system_path=args.system_path, subsystem=args.subsystem)
-        plt.figure(figsize=(4.5, 7))
+        plt.figure(figsize=(4.5, 3.5))
         for i in range(len(random_dist)):
             plt.plot(distances, random_dist[i], "-", c="grey", alpha=0.6)
         plt.plot(distances, distribution, "r-", lw=0.8)
         plt.fill_between(distances, distribution, color="r", alpha=0.2)
-        plt.vlines(x=0, ymin=0, ymax=3, color="b", linestyle="--")
+        plt.vlines(x=0, ymin=0, ymax=2.0, color="b", linestyle="--")
         plt.xlabel("Distance from surface ($\\mbox{\\AA}$)")
         plt.ylabel("Density (g/cm$^3$)")
-        plt.ylim([0, 3])
+        plt.ylim([0, 2.0])
         plt.xticks([-5, 0, 5, 10, 15, 20, 25, 30])
         plt.grid(True, color="gray", linestyle="--", alpha=0.6)
         plt.tight_layout()
-        plt.savefig("../explicit-solvent-documents/" + args.output + ".pdf")
+        plt.savefig("/Users/jackyang-macmini/Dropbox/Documents/projects/explicit-solvent-dataset/explicit-solvent-documents/" + args.output + ".pdf")
         plt.show()
     elif args.build_features:
         build_hydrogen_feature_vector(system_path=args.system_path, subsystem=args.subsystem)
